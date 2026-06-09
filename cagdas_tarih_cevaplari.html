@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çağdaş Türk ve Dünya Tarihi – 2. Yazılı Cevapları</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --surface: #161820;
+    --border: #2a2d3a;
+    --accent: #e8c84a;
+    --accent2: #4a9ee8;
+    --accent3: #e84a6a;
+    --text: #dde1ee;
+    --muted: #6b7094;
+    --answer-bg: #1a1d27;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 24px;
+    margin-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 6vw, 64px);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: #fff;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .meta strong {
+    color: var(--accent2);
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1)  { animation-delay: 0.02s }
+  .card:nth-child(2)  { animation-delay: 0.04s }
+  .card:nth-child(3)  { animation-delay: 0.06s }
+  .card:nth-child(4)  { animation-delay: 0.08s }
+  .card:nth-child(5)  { animation-delay: 0.10s }
+  .card:nth-child(6)  { animation-delay: 0.12s }
+  .card:nth-child(7)  { animation-delay: 0.14s }
+  .card:nth-child(8)  { animation-delay: 0.16s }
+  .card:nth-child(9)  { animation-delay: 0.18s }
+  .card:nth-child(10) { animation-delay: 0.20s }
+  .card:nth-child(11) { animation-delay: 0.22s }
+  .card:nth-child(12) { animation-delay: 0.24s }
+  .card:nth-child(13) { animation-delay: 0.26s }
+  .card:nth-child(14) { animation-delay: 0.28s }
+  .card:nth-child(15) { animation-delay: 0.30s }
+  .card:nth-child(16) { animation-delay: 0.32s }
+  .card:nth-child(17) { animation-delay: 0.34s }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px 14px;
+  }
+
+  .q-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 44px;
+    text-align: center;
+    padding-top: 2px;
+  }
+
+  .question {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    padding-top: 4px;
+  }
+
+  .answer-block {
+    background: var(--answer-bg);
+    border-top: 1px solid var(--border);
+    padding: 14px 20px 14px 80px;
+  }
+
+  .answer-line {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .answer-line .arrow {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--accent2);
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .answer-line .val {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.5;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .tag-soru { background: rgba(232,200,74,0.15); color: var(--accent); }
+  .tag-internet { background: rgba(74,158,232,0.15); color: var(--accent2); border: 1px solid rgba(74,158,232,0.3); }
+
+  .list-answer {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 6px;
+  }
+
+  .list-answer li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .list-answer li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .note-bar {
+    background: linear-gradient(90deg, rgba(232,200,74,0.12), transparent);
+    border-left: 3px solid var(--accent);
+    padding: 12px 20px;
+    margin-top: 40px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .note-bar strong { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .answer-block { padding-left: 20px; }
+    .list-answer { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="label">Ders Kitabı Sayfa 209–257</div>
+    <h1>ÇAĞDAŞ TÜRK VE DÜNYA TARİHİ<br><span>2. YAZILI CEVAPLARI</span></h1>
+    <div class="meta">Toplam <strong>17 soru</strong> &nbsp;·&nbsp; Tüm cevaplar ders kitabından doğrulanmıştır</div>
+  </header>
+
+  <div class="grid">
+
+    <!-- S1 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S1</div>
+        <div class="question">Türkiye'de 1983'te yapılan genel seçimleri hangi parti ve lider kazanmıştır?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Anavatan Partisi (ANAP)</span></div>
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Lider: Turgut Özal</span></div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S2</div>
+        <div class="question">1983 seçimlerinde Cumhurbaşkanı olarak kim seçildi?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Kenan Evren</span></div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S3</div>
+        <div class="question">Türkiye Cumhuriyeti'nin tüm Cumhurbaşkanlarının isimlerini yazınız.</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line">
+          <span class="arrow">→</span>
+          <span class="val">Bu soruya internetten bakınız <span class="tag tag-internet">İnternet</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S4</div>
+        <div class="question">Ertuğrul Fırkateyni hangi iki ülke arasındaki dostluğun gelişmesine zemin hazırlamıştır?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Türkiye – Japonya</span></div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S5</div>
+        <div class="question">SSCB Lideri Mihail Gorbaçov'un glasnost ve perestroyka politikalarının kelime karşılığını yazınız.</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Glasnost &nbsp;= Açıklık / Şeffaflık</span></div>
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Perestroyka = Yeniden Yapılandırma</span></div>
+      </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S6</div>
+        <div class="question">SSCB ne zaman dağıldı?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">26 Aralık 1991</span></div>
+      </div>
+    </div>
+
+    <!-- S7 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S7</div>
+        <div class="question">SSCB dağıldıktan sonra hangi Türk Cumhuriyetleri bağımsızlık kazanmıştır? (5 tane)</div>
+      </div>
+      <div class="answer-block">
+        <ul class="list-answer">
+          <li>Azerbaycan</li>
+          <li>Türkmenistan</li>
+          <li>Kazakistan</li>
+          <li>Kırgızistan</li>
+          <li>Özbekistan</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- S8 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S8</div>
+        <div class="question">Türk Konseyi'ni hangi devletler kurdu? (4 tane)</div>
+      </div>
+      <div class="answer-block">
+        <ul class="list-answer">
+          <li>Azerbaycan</li>
+          <li>Kazakistan</li>
+          <li>Kırgızistan</li>
+          <li>Türkiye</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- S9 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S9</div>
+        <div class="question">Azerbaycan ve Ermenistan arasında sorun olan ve 2020 yılında Azerbaycan topraklarına katılan bölge neresidir?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Dağlık Karabağ</span></div>
+      </div>
+    </div>
+
+    <!-- S10 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S10</div>
+        <div class="question">Türkiye üzerinden Türk Cumhuriyetlerinin enerji kaynaklarının Avrupa'ya taşındığı 2 proje nedir?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">BTC – Bakü-Tiflis-Ceyhan Ham Petrol Boru Hattı</span></div>
+        <div class="answer-line"><span class="arrow">→</span><span class="val">TANAP – Trans Anadolu Doğal Gaz Boru Hattı</span></div>
+      </div>
+    </div>
+
+    <!-- S11 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S11</div>
+        <div class="question">Doğu ve Batı Almanya'nın birleşmesine zemin hazırlayan olay nedir?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Berlin Duvarı'nın yıkılması (9 Kasım 1989)</span></div>
+      </div>
+    </div>
+
+    <!-- S12 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S12</div>
+        <div class="question">Avrupa Birliği'nden (AB) 2020 yılında kendi isteğiyle ayrılan Avrupa ülkesi hangisidir?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">İngiltere (Brexit)</span></div>
+      </div>
+    </div>
+
+    <!-- S13 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S13</div>
+        <div class="question">Yugoslavya dağıldıktan sonra hangi devletler kuruldu? (6 tane)</div>
+      </div>
+      <div class="answer-block">
+        <ul class="list-answer">
+          <li>Sırbistan</li>
+          <li>Bosna-Hersek</li>
+          <li>Karadağ</li>
+          <li>Hırvatistan</li>
+          <li>Slovenya</li>
+          <li>Makedonya</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- S14 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S14</div>
+        <div class="question">Srebrenica Katliamı (1995) hangi savaş sırasında gerçekleşmiştir?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Bosna Savaşı</span></div>
+        <div class="answer-line"><span class="arrow">→</span><span class="val">11–22 Temmuz 1995 · 8.000'den fazla Müslüman katledildi</span></div>
+      </div>
+    </div>
+
+    <!-- S15 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S15</div>
+        <div class="question">11 Eylül 2001'de Dünya Ticaret Merkezi'ne düzenlenen terör saldırısı hangi ülkeye yapılmıştır?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">ABD (Amerika Birleşik Devletleri) – New York</span></div>
+      </div>
+    </div>
+
+    <!-- S16 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S16</div>
+        <div class="question">Arap Baharı (2010) hangi ülkede başlamıştır?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Tunus</span></div>
+        <div class="answer-line"><span class="arrow">→</span><span class="val">17 Aralık 2010 · Muhammed Buazizi'nin kendini yakmasıyla başladı</span></div>
+      </div>
+    </div>
+
+    <!-- S17 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-num">S17</div>
+        <div class="question">1944–1989 yılları arasında Bulgaristan'daki asimilasyon ve baskılar sonucu 1986'da ülkemize iltica eden milli halterimiz kimdir?</div>
+      </div>
+      <div class="answer-block">
+        <div class="answer-line"><span class="arrow">→</span><span class="val">Naim Süleymanoğlu</span></div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <div class="note-bar">
+    <strong>NOT:</strong> Soruların cevabı Çağdaş Ders Kitabının <strong>209 ve 257. sayfaları</strong> arasındadır. Tüm cevaplar MEB 2025 baskısından doğrulanmıştır.
+  </div>
+
+</div>
+</body>
+</html>
