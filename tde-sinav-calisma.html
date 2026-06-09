@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TDE 2. Yazılı Çalışma</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:    #1a1410;
+    --parch:  #f5f0e8;
+    --warm:   #e8dfc8;
+    --accent: #8b3a2a;
+    --gold:   #c9962a;
+    --muted:  #6b5e4e;
+    --card:   #fffdf8;
+    --seçmeli:#2a5a8b;
+    --zorunlu:#8b3a2a;
+  }
+
+  body {
+    background: var(--parch);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--parch);
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 20px,
+      rgba(201,150,42,0.04) 20px, rgba(201,150,42,0.04) 21px
+    );
+  }
+  .header-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .6rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    line-height: 1.2;
+    position: relative;
+  }
+  header p {
+    margin-top: .5rem;
+    font-size: .9rem;
+    color: #b0a090;
+    position: relative;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    background: var(--warm);
+    border-bottom: 2px solid var(--ink);
+    overflow-x: auto;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: .85rem 1rem;
+    border: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all .2s;
+    color: var(--muted);
+  }
+  .tab-btn.active-seçmeli { border-color: var(--seçmeli); color: var(--seçmeli); background: var(--card); }
+  .tab-btn.active-zorunlu { border-color: var(--zorunlu); color: var(--zorunlu); background: var(--card); }
+  .tab-btn:hover { background: #fff; }
+
+  /* PANELS */
+  .panel { display: none; padding: 1.5rem; max-width: 860px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* SECTION LABEL */
+  .section-label {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: .25rem .65rem;
+    border-radius: 2px;
+    margin-bottom: 1rem;
+  }
+  .label-seçmeli { background: var(--seçmeli); color: #fff; }
+  .label-zorunlu { background: var(--zorunlu); color: #fff; }
+  .label-neutral  { background: var(--ink); color: var(--parch); }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid #d8cfc0;
+    border-radius: 4px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: .6rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card ul li { margin-bottom: .35rem; font-size: .9rem; line-height: 1.55; }
+
+  /* ACCORDION */
+  .accordion { margin-bottom: .75rem; }
+  .accordion summary {
+    cursor: pointer;
+    background: var(--warm);
+    border: 1px solid #d0c5b0;
+    border-radius: 3px;
+    padding: .8rem 1rem;
+    font-weight: 600;
+    font-size: .9rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .accordion summary::after { content: '＋'; font-size: 1.1rem; color: var(--muted); }
+  .accordion[open] summary::after { content: '－'; }
+  .accordion-body {
+    border: 1px solid #d0c5b0;
+    border-top: none;
+    padding: 1rem 1.1rem;
+    background: var(--card);
+    font-size: .88rem;
+    line-height: 1.65;
+  }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid #d8cfc0;
+    border-radius: 4px;
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .quiz-card p { font-size: .95rem; font-weight: 600; margin-bottom: .9rem; line-height: 1.5; }
+  .option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--warm);
+    border: 1px solid #ccc0a8;
+    border-radius: 3px;
+    padding: .65rem .9rem;
+    margin-bottom: .45rem;
+    cursor: pointer;
+    font-size: .88rem;
+    font-family: 'Inter', sans-serif;
+    transition: background .15s, border-color .15s;
+  }
+  .option-btn:hover:not(:disabled) { background: #e0d5be; border-color: #b0a080; }
+  .option-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; font-weight: 600; }
+  .option-btn.wrong   { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+  .option-btn:disabled { cursor: default; }
+  .feedback { margin-top: .6rem; font-size: .83rem; color: var(--muted); font-style: italic; }
+
+  /* SCORE */
+  .score-bar {
+    background: var(--warm);
+    border: 1px solid #d0c5b0;
+    border-radius: 3px;
+    padding: .8rem 1rem;
+    margin-bottom: 1.2rem;
+    font-size: .88rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .score-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* POSTMODERN TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: .5rem; }
+  th { background: var(--ink); color: var(--parch); padding: .5rem .75rem; text-align: left; font-size: .78rem; letter-spacing: .05em; }
+  td { padding: .5rem .75rem; border-bottom: 1px solid #e0d8c8; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f5f0e5; }
+
+  h2.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin: 1.5rem 0 .8rem;
+    padding-bottom: .3rem;
+    border-bottom: 2px solid var(--warm);
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #fef9f0, #fdf0e0);
+    border-left: 4px solid var(--gold);
+    padding: .9rem 1.1rem;
+    margin: .75rem 0;
+    font-size: .88rem;
+    line-height: 1.6;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--warm);
+    border: 1px solid #c8b898;
+    border-radius: 2px;
+    padding: .15rem .45rem;
+    font-size: .75rem;
+    font-weight: 600;
+    margin: .15rem .1rem;
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:500px){
+    .tab-btn { min-width: 100px; font-size: .78rem; }
+    header { padding: 1.5rem 1rem 1rem; }
+    .panel { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Türk Dili ve Edebiyatı · 2. Yazılı</div>
+  <h1>Sınav Çalışma Rehberi</h1>
+  <p>Seçmeli &amp; Zorunlu TDE — Konu Özetleri ve Soru Bankası</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active-seçmeli" onclick="switchTab('seçmeli', this)">📘 Seçmeli TDE (3 saat)</button>
+  <button class="tab-btn" onclick="switchTab('zorunlu', this)">📗 Zorunlu TDE (5 saat)</button>
+  <button class="tab-btn" onclick="switchTab('quiz', this)">🎯 Soru Bankası</button>
+</div>
+
+<!-- ─── SEÇMELİ PANELİ ─── -->
+<div id="panel-seçmeli" class="panel active">
+
+  <div class="section-label label-seçmeli">Seçmeli TDE · Senaryo 5</div>
+
+  <div class="highlight-box">
+    📚 <strong>Metinler:</strong> &nbsp;«Saatleri Ayarlama Enstitüsü» (s.160, Roman) &nbsp;·&nbsp; «Ocak» (s.206, Tiyatro)
+  </div>
+
+  <h2 class="section-title">Roman — Saatleri Ayarlama Enstitüsü</h2>
+
+  <details class="accordion">
+    <summary>A.2.8 · Anlatıcı ve Bakış Açısı</summary>
+    <div class="accordion-body">
+      <strong>Anlatıcı türleri:</strong>
+      <ul style="margin-top:.5rem">
+        <li><strong>İlahî/Tanrısal Bakış Açısı:</strong> Anlatıcı her şeyi bilir, karakterlerin iç dünyasına girer. "O" zamiri kullanılır.</li>
+        <li><strong>Kahraman Bakış Açısı:</strong> Anlatıcı aynı zamanda kahramandır. "Ben" zamiri kullanılır. Saatleri Ayarlama Enstitüsü'nde Hayri İrdal birinci ağızdan anlatır → <em>kahraman anlatıcı</em>.</li>
+        <li><strong>Gözlemci Bakış Açısı:</strong> Anlatıcı yalnızca gözlemler, iç dünyaya girmez.</li>
+      </ul>
+      <div class="highlight-box" style="margin-top:.75rem">
+        💡 <strong>SAE'de:</strong> Hayri İrdal hem anlatıcı hem kahramandır. Olayları kendi bakış açısıyla anlatır; bu da esere öznel, ironik bir ton katar.
+      </div>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>A.2.10 · Üslup Özellikleri</summary>
+    <div class="accordion-body">
+      Üslup = Yazarın kendine özgü anlatım biçimi. Şu unsurları incele:
+      <ul style="margin-top:.5rem">
+        <li><strong>İroni:</strong> Söylenenin tersini kastederek eleştiri yapma.</li>
+        <li><strong>Hiciv/Yergi:</strong> Toplumsal aksaklıkları alaylı dille eleştirme.</li>
+        <li><strong>Sade-alaycı dil:</strong> Günlük konuşma diline yakın, ama alttan alta eleştirel.</li>
+        <li><strong>Parodisi:</strong> Bürokratik yapıyı, enstitü kavramını mizahi bir araç olarak kullanma.</li>
+      </ul>
+      <div class="highlight-box" style="margin-top:.75rem">
+        💡 Tanpınar'ın üslubu: gerçekçi ayrıntı + derin psikoloji + ironik eleştiri.
+      </div>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>A.3.14 · Dil Bilgisi Çalışmaları</summary>
+    <div class="accordion-body">
+      Metinden hareketle sorulabilecek konular:
+      <ul style="margin-top:.5rem">
+        <li>Sözcük türleri (isim, sıfat, zarf, fiil, zamir, bağlaç, edat, ünlem)</li>
+        <li>Fiil çekimi (kip, kişi, zaman)</li>
+        <li>Cümle türleri (özne-yüklem-nesne; basit-bileşik-sıralı-bağlı)</li>
+        <li>Sözcük yapısı (kök, ek, türetme, birleştirme)</li>
+        <li>Anlam bilgisi (gerçek-mecaz-yan anlam; deyim; atasözü)</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 class="section-title">Tiyatro — Ocak</h2>
+
+  <details class="accordion">
+    <summary>A.3.6 · Şahıs Kadrosu</summary>
+    <div class="accordion-body">
+      <ul>
+        <li><strong>Baş kahraman (protagonist):</strong> Eserin merkezindeki kişi.</li>
+        <li><strong>Rakip (antagonist):</strong> Baş kahramanla çatışan kişi.</li>
+        <li><strong>Yardımcı karakterler:</strong> Olayı derinleştiren ikincil kişiler.</li>
+        <li><strong>Karakter analizi:</strong> Fiziksel özellik — Ruhsal özellik — İşlev (temayı taşıma, çatışmayı yaratma, mesaj verme)</li>
+      </ul>
+      <div class="highlight-box" style="margin-top:.75rem">
+        🔑 Soru tipik olarak: "X karakterinin özellikleri nelerdir?" veya "Bu karakter eserde ne işlev görür?" şeklinde gelir.
+      </div>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>A.3.9 · Millî, Manevi, Evrensel ve Tarihî Değerler</summary>
+    <div class="accordion-body">
+      <table>
+        <tr><th>Değer Türü</th><th>Örnek</th></tr>
+        <tr><td>Millî</td><td>Vatan sevgisi, bağımsızlık, kimlik</td></tr>
+        <tr><td>Manevî</td><td>Aile, din, ahlak, dürüstlük</td></tr>
+        <tr><td>Evrensel</td><td>Özgürlük, adalet, sevgi, barış</td></tr>
+        <tr><td>Sosyal</td><td>Dayanışma, sınıf çatışması</td></tr>
+        <tr><td>Tarihî</td><td>Geçmiş olaylara göndermeler</td></tr>
+        <tr><td>Mitolojik</td><td>Efsane, mit, sembolik figürler</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <h2 class="section-title">Yazma — Roman → Tiyatro Dönüşümü</h2>
+  <div class="card">
+    <h3>✍️ Nasıl Yapılır?</h3>
+    <ul>
+      <li>Paragraftaki <strong>anlatıcı sesini kaldır</strong>, olayları diyaloğa dönüştür.</li>
+      <li>Her karakterin kendi ağzından konuşmasını sağla.</li>
+      <li>Sahne yönergeleri ekle: <em>(kapıyı açar), (öne doğru yürür)</em></li>
+      <li>Metinde geçen betimlemeleri sahne açıklaması hâline getir.</li>
+      <li>Tiyatro dili: doğal, konuşma diline yakın, ama edebi.</li>
+    </ul>
+    <div class="highlight-box" style="margin-top:.75rem">
+      📝 <strong>Format:</strong><br>
+      <code>AHMET — Bugün nereye gitmeyi düşünüyorsun?</code><br>
+      <code>AYŞE — (pencerenin önünde durur) Bilmiyorum henüz.</code>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── ZORUNLU PANELİ ─── -->
+<div id="panel-zorunlu" class="panel">
+
+  <div class="section-label label-zorunlu">Zorunlu TDE · Senaryo 3</div>
+
+  <div class="highlight-box">
+    📚 <strong>Metinler:</strong> &nbsp;«Puslu Kıtalar Atlası» (s.169, Roman) &nbsp;·&nbsp; «Ocak» (s.206, Tiyatro) &nbsp;·&nbsp; Deneme (serbest konu)
+  </div>
+
+  <h2 class="section-title">Roman — Puslu Kıtalar Atlası</h2>
+
+  <details class="accordion">
+    <summary>A.2.13 · Metni Yorumlama</summary>
+    <div class="accordion-body">
+      Yorum yaparken şu soruları cevapla:
+      <ul style="margin-top:.4rem">
+        <li>Metinde <strong>ne anlatılıyor?</strong> (konu)</li>
+        <li>Yazar bunu <strong>neden anlatıyor?</strong> (tema, mesaj)</li>
+        <li>Hangi <strong>teknikleri</strong> kullanıyor? (ironi, metinler arasılık…)</li>
+        <li>Metnin <strong>günümüzle bağlantısı</strong> nedir?</li>
+        <li>Kendi <strong>yorumunu</strong> destekleyen kanıtlar neler?</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="card">
+    <h3>📖 Postmodern Roman — Özet Bilgi</h3>
+    <div class="highlight-box">
+      <strong>Puslu Kıtalar Atlası</strong> — İhsan Oktay Anar<br>
+      Descartes'in "Düşünüyorum, o hâlde varım." felsefesi üzerine kurulu. Romanda Descartes → <em>Rendekar</em> adıyla geçer. Bu <strong>metinler arasılık</strong> tekniğidir.
+    </div>
+    <table>
+      <tr><th>Özellik</th><th>Açıklama</th></tr>
+      <tr><td>Gerçek-kurgu sınırı</td><td>Belirsizdir</td></tr>
+      <tr><td>Tarih</td><td>Nostaljik/egzotik unsur olarak kullanılır</td></tr>
+      <tr><td>Dil oyunları</td><td>Gizem ve farklılık için kullanılır</td></tr>
+      <tr><td>Anlatı yapısı</td><td>Parçalı, kopuk, bağlantısız</td></tr>
+      <tr><td>Mizah &amp; ironi</td><td>Merkezi tekniktir</td></tr>
+    </table>
+  </div>
+
+  <details class="accordion">
+    <summary>⚙️ Postmodern Teknikler (Ezber Listesi)</summary>
+    <div class="accordion-body">
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem">
+        <span class="tag">1. Üst kurmaca</span>
+        <span class="tag">2. Tarihe yönelme</span>
+        <span class="tag">3. Fantastik ögeler</span>
+        <span class="tag">4. Metinler arasılık</span>
+      </div>
+      <strong>Metinler arasılık türleri:</strong>
+      <ul style="margin-top:.4rem">
+        <li><strong>Pastiş:</strong> Üslubun taklidi. Destan, masal, efsane üslubu kullanmak.</li>
+        <li><strong>Parodi:</strong> Konunun taklidi. Bir metnin konusunu örnek alarak yeniden yazmak.</li>
+        <li><strong>İroni:</strong> Başka bir anlatıyı alaya alarak ya da eğlendirmek amacıyla yeniden yazmak.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 class="section-title">Tiyatro — Ocak</h2>
+
+  <details class="accordion">
+    <summary>A.3.4 · Çatışmalar</summary>
+    <div class="accordion-body">
+      <table>
+        <tr><th>Çatışma Türü</th><th>Açıklama</th></tr>
+        <tr><td>İnsan — İnsan</td><td>Karakterler arası fikir / çıkar çatışması</td></tr>
+        <tr><td>İnsan — Toplum</td><td>Bireyin toplumsal baskıyla çatışması</td></tr>
+        <tr><td>İnsan — Doğa</td><td>Çevre koşullarıyla mücadele</td></tr>
+        <tr><td>İnsan — Kader/Tanrı</td><td>Kaderle yüzleşme</td></tr>
+        <tr><td>İç çatışma</td><td>Karakterin kendi içindeki çelişkiler</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>A.3.6 · Şahıs Kadrosu (Zorunlu)</summary>
+    <div class="accordion-body">
+      (Seçmeli paneldeki içerikle aynı mantık geçerli; Ocak tiyatrosunun karakterlerini ders kitabından çalış.)
+      <ul style="margin-top:.5rem">
+        <li>Karakterlerin fiziksel ve ruhsal özellikleri</li>
+        <li>Karakterlerin eserdeki işlevi</li>
+        <li>Kahraman — Yardımcı — Rakip ayrımı</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 class="section-title">Deneme</h2>
+
+  <details class="accordion">
+    <summary>A.4.4 · Ana Düşünce ve Yardımcı Düşünceler</summary>
+    <div class="accordion-body">
+      <ul>
+        <li><strong>Ana düşünce:</strong> Yazarın vermek istediği temel mesaj. Genellikle tek cümleyle özetlenir.</li>
+        <li><strong>Yardımcı düşünceler:</strong> Ana düşünceyi destekleyen, açıklayan, örnekleyen fikirler.</li>
+      </ul>
+      <div class="highlight-box" style="margin-top:.6rem">
+        💡 Ana düşünce sorularında: "Yazar bu metinle ne söylemek istiyor?" diye sor. Cevap metinde açıkça geçmeyebilir; çıkarım yap.
+      </div>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>A.4.7 · Denemenin Üslup Özellikleri</summary>
+    <div class="accordion-body">
+      <ul>
+        <li>Kişisel, samimi, özgür üslup</li>
+        <li>Yazar kendi fikrini açıkça ortaya koyar</li>
+        <li>İspat zorunluluğu yoktur (makale gibi değil)</li>
+        <li>Günlük dile yakın, ama düşündürücü</li>
+        <li>Kısa, öz; soru cümleleri sık kullanılır</li>
+      </ul>
+      <div class="highlight-box" style="margin-top:.6rem">
+        🔑 <strong>Deneme ≠ Makale:</strong> Makalede kanıtlama zorunluluğu vardır; denemede yazar sadece düşüncesini paylaşır.
+      </div>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>A.4.15 · Dil Bilgisi (Deneme üzerinden)</summary>
+    <div class="accordion-body">
+      Deneme metni üzerinden sorulabilecek dil bilgisi konuları:
+      <ul style="margin-top:.4rem">
+        <li>Sözcük türleri ve cümle öğeleri</li>
+        <li>Fiilimsiler (isim-fiil, sıfat-fiil, zarf-fiil)</li>
+        <li>Bağlaç ve edatların işlevi</li>
+        <li>Sözcüğün metindeki anlamı (bağlam)</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 class="section-title">Yazma — Deneme</h2>
+  <div class="card">
+    <h3>✍️ İstediğin Konuda Deneme Yazma</h3>
+    <ul>
+      <li>Konu seçimi serbest → ilgi duyduğun bir konuyu seç.</li>
+      <li>Giriş: Okuyucunun ilgisini çekecek bir cümle veya soru ile başla.</li>
+      <li>Gelişme: Düşüncelerini örneklerle, gözlemlerinle destekle.</li>
+      <li>Sonuç: Özetlemeden, bir düşünceyle ya da soru işaretiyle bitir.</li>
+      <li>Dil: Birinci tekil şahıs ("ben") kullan, samimi ol.</li>
+    </ul>
+    <div class="highlight-box" style="margin-top:.75rem">
+      📝 Konu fikirleri: teknoloji ve yalnızlık · kitap okuma alışkanlığı · şehir hayatı · arkadaşlık · doğayla bağ
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── QUIZ PANELİ ─── -->
+<div id="panel-quiz" class="panel">
+
+  <div class="section-label label-neutral">🎯 Soru Bankası</div>
+
+  <div class="score-bar">
+    <div class="score-badge" id="scoreDisplay">0/0</div>
+    <div style="font-size:.85rem;color:var(--muted)">Doğru cevap sayısı · Bir soruya cevap verdikten sonra güncellenir</div>
+  </div>
+
+  <div id="quizContainer"></div>
+
+</div>
+
+<script>
+  // ─── TAB SWITCH ───
+  function switchTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active-seçmeli','active-zorunlu');
+    });
+    document.getElementById('panel-' + id).classList.add('active');
+    const cls = id === 'quiz' ? 'active-zorunlu' : ('active-' + id);
+    btn.classList.add(id === 'quiz' ? 'active-zorunlu' : ('active-' + id));
+  }
+
+  // ─── QUIZ DATA ───
+  const questions = [
+    {
+      q: "«Saatleri Ayarlama Enstitüsü»nde Hayri İrdal hem anlatıcı hem kahramandır. Bu anlatım türü hangisidir?",
+      options: ["İlahî bakış açısı","Kahraman anlatıcı bakış açısı","Gözlemci anlatıcı bakış açısı","Çoğul bakış açısı"],
+      answer: 1,
+      explain: "Anlatıcı ve kahramanın aynı kişi olduğu, 'ben' zamirinin kullanıldığı anlatım türü kahraman anlatıcı bakış açısıdır."
+    },
+    {
+      q: "Bir romanda tüm karakterlerin iç dünyasına girilebiliyor, her şey bilinebiliyorsa bu hangi bakış açısıdır?",
+      options: ["Kahraman bakış açısı","Gözlemci bakış açısı","İlahî (tanrısal) bakış açısı","Sınırlı bakış açısı"],
+      answer: 2,
+      explain: "Her şeyi bilen, tüm karakterlerin düşüncelerine giren anlatıcı ilahî/tanrısal bakış açısını kullanır."
+    },
+    {
+      q: "«Puslu Kıtalar Atlası»nda Descartes «Rendekar» adıyla geçmektedir. Bu hangi tekniğe örnektir?",
+      options: ["Üst kurmaca","Metinler arasılık","Pastiş","Parodi"],
+      answer: 1,
+      explain: "Başka bir metne, kişiye ya da esere gönderme yapmak metinler arasılık tekniğidir."
+    },
+    {
+      q: "Postmodern romanda «pastiş» neyin taklididir?",
+      options: ["Konunun","Karakterin","Üslubun","Temanın"],
+      answer: 2,
+      explain: "Pastiş, üslubun taklididir. Destan, masal, efsane gibi türlerin anlatım biçimi taklit edilir."
+    },
+    {
+      q: "«Parodi»de esas alınan unsur nedir?",
+      options: ["Üslup","Konu","Karakter","Dil"],
+      answer: 1,
+      explain: "Parodide metnin konusu örnek alınır (pastişte üslup örnek alınır)."
+    },
+    {
+      q: "Postmodern romanda anlatılanların parçalı ve kopuk olmasının nedeni nedir?",
+      options: ["Yazarın dikkatsizliği","Modern insanın zihinsel karmaşasını yansıtmak","Okuyucuyu sıkmamak","Sayfa sayısını azaltmak"],
+      answer: 1,
+      explain: "Postmodern romanda parçalı yapı bilinçli bir tercihtir; modern insanın zihin dağınıklığını yansıtır."
+    },
+    {
+      q: "Deneme türünün makale türünden en temel farkı nedir?",
+      options: ["Daha uzun olması","İspat zorunluluğunun olmaması","Bilimsel kaynak kullanması","Birden fazla yazar tarafından yazılması"],
+      answer: 1,
+      explain: "Denemede yazar kendi kişisel görüşünü paylaşır; makalede olduğu gibi ispat zorunluluğu yoktur."
+    },
+    {
+      q: "Roman paragrafını tiyatro metnine dönüştürürken yapılması gereken ilk şey nedir?",
+      options: ["Anlatıcı sesini korumak","Anlatıcı sesini kaldırıp diyaloğa dönüştürmek","Olayların sırasını değiştirmek","Karakterleri azaltmak"],
+      answer: 1,
+      explain: "Tiyatro metni tamamen diyalog ve sahne yönergelerinden oluşur; anlatıcı sesi kaldırılmalıdır."
+    },
+    {
+      q: "Tiyatroda «çatışma» kavramı neyi ifade eder?",
+      options: ["Sahnedeki fiziksel dövüş","Karakterler ya da güçler arasındaki karşıtlık ve gerilim","Kostüm uyumsuzluğu","Yanlış diyalog ezberlemek"],
+      answer: 1,
+      explain: "Tiyatroda çatışma, karakterler ya da güçler (insan-doğa, insan-toplum vb.) arasındaki karşıtlık ve gerilimdir; dramatik gerilimi oluşturur."
+    },
+    {
+      q: "Aşağıdakilerden hangisi postmodern romanda kullanılan tekniklerden biri DEĞİLDİR?",
+      options: ["Üst kurmaca","Tarihe yönelme","Sosyal realizm","Metinler arasılık"],
+      answer: 2,
+      explain: "Sosyal realizm, postmodern romanın değil gerçekçi (realist) roman anlayışının özelliğidir. Postmodern teknikler: üst kurmaca, tarihe yönelme, fantastik ögeler, metinler arasılık."
+    },
+  ];
+
+  let scores = { correct: 0, total: 0 };
+
+  function renderQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = '';
+    questions.forEach((q, i) => {
+      const card = document.createElement('div');
+      card.className = 'quiz-card';
+      card.id = 'q' + i;
+      let opts = q.options.map((o, j) =>
+        `<button class="option-btn" onclick="answer(${i},${j})">${String.fromCharCode(65+j)}) ${o}</button>`
+      ).join('');
+      card.innerHTML = `<p>${i+1}. ${q.q}</p>${opts}<div class="feedback" id="fb${i}"></div>`;
+      container.appendChild(card);
+    });
+    updateScore();
+  }
+
+  function answer(qIndex, optIndex) {
+    const card = document.getElementById('q' + qIndex);
+    const btns = card.querySelectorAll('.option-btn');
+    btns.forEach(b => b.disabled = true);
+    const q = questions[qIndex];
+    btns[optIndex].classList.add(optIndex === q.answer ? 'correct' : 'wrong');
+    if (optIndex !== q.answer) btns[q.answer].classList.add('correct');
+    const fb = document.getElementById('fb' + qIndex);
+    fb.textContent = (optIndex === q.answer ? '✅ Doğru! ' : '❌ Yanlış. ') + q.explain;
+    scores.total++;
+    if (optIndex === q.answer) scores.correct++;
+    updateScore();
+  }
+
+  function updateScore() {
+    document.getElementById('scoreDisplay').textContent = scores.correct + '/' + scores.total;
+  }
+
+  renderQuiz();
+</script>
+</body>
+</html>
